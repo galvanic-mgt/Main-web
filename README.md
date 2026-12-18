@@ -1,21 +1,22 @@
 # Galvanic Website
 
-Static portfolio website for Galvanic, a Hong Kong marketing agency working across interactive games, mall decor, pop-ups, roadshows, exhibitions, and event operations.
+Static website for Galvanic, a Hong Kong agency producing interactive games, retail installations and live events. GitHub Pages serves the repository root at [www.galvanic.biz](https://www.galvanic.biz/).
 
-## Local Preview
+## Local preview
 
-Run a local server from this folder:
+Use a local HTTP server from the repository root, for example `python -m http.server 4173 --bind 127.0.0.1`. Open [the preview](http://127.0.0.1:4173/). No build is required to serve the checked-in website.
 
-```powershell
-python -m http.server 4173 --bind 127.0.0.1
-```
+## Editing the portfolio
 
-Then open:
+1. Update `gallery-data.js`. Each project’s cover is the first image. Put the matching alternative text in `captions` in the same order. The optional `story` array adds case study sections.
+2. When adding photography, place JPEGs under `assets/portfolio/<slug>/` and run `node tools/optimize-images.cjs` with Node 22+ and sharp 0.35 available. This creates the responsive WebP files and size map.
+3. Run `node tools/build-projects.cjs` to regenerate the shareable pages in `work/`. Existing `project.html?project=...` links still resolve to the corresponding page.
+4. Run `node tools/check-site.cjs` to verify local links, photos and captions. Include generated pages, image variants and the size map with the source changes.
 
-```text
-http://127.0.0.1:4173
-```
+The featured projects and expandable selection are in `script.js`. The eight brand marks, event footage and How2Work exhibition figures come from Galvanic’s 2026 portfolio. The custom domain is set by `CNAME`.
 
-## GitHub Notes
+## Enquiries and gameplay
 
-Temporary QA screenshots, local Codex metadata, image backups, and large future 3D source files are excluded by `.gitignore`.
+The project form prepares a draft for the visitor’s own mail app or WhatsApp. Visitors can also copy it. Contact addresses are the links in `index.html`. There is no form database. Game scores stay in the visitor’s browser.
+
+The bundled DM Sans font is licensed under the SIL Open Font License in `assets/fonts/LICENSE`.

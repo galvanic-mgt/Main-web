@@ -133,7 +133,7 @@
         laneRow: lane.row / mask.height,
         laneSlope: flowSlope * mask.width / mask.height,
         flowPhase: (x - lane.start) / (lane.end - lane.start),
-        size: bright > 0.987 ? 17 + rand() * 15 : bright > 0.9 ? 6 + rand() * 6 : 1.7 + rand() * 4,
+        size: bright > 0.983 ? 21 + rand() * 19 : bright > 0.89 ? 7 + rand() * 7 : 1.7 + rand() * 4,
         alpha: 0.35 + rand() * 0.65,
         phase: rand() * TAU,
         depth: rand(),
@@ -150,7 +150,7 @@
     const cloudCtx = cloud.getContext("2d");
     for (let i = 0; i < particles.length; i += 7) {
       const p = particles[i];
-      cloudCtx.globalAlpha = 0.022;
+      cloudCtx.globalAlpha = 0.045;
       const size = 24 + p.depth * 40;
       cloudCtx.drawImage(sprites[1], (p.x + 0.5) * cloud.width - size / 2, (p.y + 0.5) * cloud.height - size / 2, size, size);
     }
@@ -234,7 +234,7 @@
     ctx.drawImage(cloud, -layout.w * scale / 2, -layout.h * scale / 2, layout.w * scale, layout.h * scale);
     ctx.restore();
 
-    const starScale = Math.max(0.6, Math.min(1.25, layout.w / 680));
+    const starScale = Math.max(0.74, Math.min(1.25, layout.w / 590));
     for (const p of particles) {
       const flowSpeed = Math.min(p.speed, layout.w * p.laneLength / 2);
       const phase = still ? p.flowPhase : (p.flowPhase + elapsed * flowSpeed / (layout.w * p.laneLength)) % 1;
@@ -262,7 +262,7 @@
       }
       if (x < -60 || x > width + 60 || y < -60 || y > height + 60) continue;
       const shimmer = still ? 1 : 0.76 + Math.sin(elapsed * 0.8 + p.phase) * 0.24;
-      ctx.globalAlpha = p.alpha * shimmer * flowFade * (0.3 + ease * 0.7) * (1 - depart);
+      ctx.globalAlpha = Math.min(1, 1.28 * p.alpha * shimmer * flowFade) * (0.3 + ease * 0.7) * (1 - depart);
       const depthSize = starScale * Math.min(3.5, perspective * (1 + travel * 1.2));
       if (!still && p.size > 17) {
         const trail = Math.min(18, p.speed * 0.3 * depthSize);

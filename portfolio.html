@@ -1,55 +1,44 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Galvanic Portfolio | Projects by Category</title>
-    <meta
-      name="description"
-      content="Browse Galvanic projects by category: interactive games, events, mall decor, pop-ups and exhibition booths."
-    />
-    <link rel="icon" href="assets/galvanic-logo.png" />
-    <link rel="stylesheet" href="styles.css?v=20260905-galaxy" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03070b">
+    <link rel="icon" href="assets/galvanic-logo.png">
+    <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=20261218">
+    <title>Portfolio | Galvanic Hong Kong</title>
+    <meta name="description" content="Browse Galvanic’s interactive games, live events, festive installations, pop-ups and exhibitions.">
+    <link rel="canonical" href="https://www.galvanic.biz/portfolio.html">
+    <meta property="og:title" content="Explore the Galvanic portfolio">
+    <meta property="og:image" content="https://www.galvanic.biz/assets/portfolio/adidas-sports-base/02-image48.jpg">
   </head>
   <body class="portfolio-page">
-    <header class="site-header solid-header">
-      <a class="brand" href="index.html" aria-label="Galvanic home">
-        <img class="brand-logo" src="assets/galvanic-logo.png" alt="Galvanic" width="922" height="773" />
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
+    <header class="site-header section-pad">
+      <a class="brand" href="index.html" aria-label="Galvanic home"><img src="assets/galvanic-logo.png" width="922" height="773" alt="Galvanic"></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="portfolio.html" aria-current="page">Work</a>
         <a href="index.html#play">Play</a>
-        <a href="portfolio.html">Work</a>
         <a href="index.html#services">Services</a>
-        <a href="index.html#contact">Contact</a>
+        <a class="contact-link" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-
-    <main>
-      <section class="portfolio-hero section-pad">
-        <div>
-          <div class="section-kicker">Portfolio</div>
-          <h1>Work by category.</h1>
-        </div>
-        <p>
-          Use the thumbnail categories first, then open a project page for the full photo set.
-          The detailed photos live there so the homepage can stay sharp.
-        </p>
-      </section>
-
-      <section class="portfolio-browser section-pad" aria-labelledby="portfolio-title">
-        <div class="category-dock" id="portfolioCategories" aria-label="Portfolio category filters"></div>
-        <div class="portfolio-browser-head">
-          <div>
-            <div class="section-kicker" id="activeCategoryKicker">All work</div>
-            <h2 id="portfolio-title">Choose a project.</h2>
-          </div>
-          <p id="activeCategoryDescription">Every project in the portfolio archive.</p>
-        </div>
-        <div class="project-index" id="projectIndex"></div>
-      </section>
+    <main class="section-pad portfolio">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Our work.</h1>
+      <div id="portfolioCategories" class="filters" role="group" aria-label="Filter projects"></div>
+      <div class="portfolio-info" role="status">
+        <p id="categoryDescription"></p><span id="projectCount"></span>
+      </div>
+      <div id="projectIndex" class="project-grid"></div>
+      <noscript><p>Turn on JavaScript to filter projects or explore <a href="work/adidas-sports-base.html">Adidas Sports Base</a> and <a href="work/mira-lets-gala.html">Mira Place</a>.</p></noscript>
     </main>
-
-    <script src="gallery-data.js?v=20260628-orientation"></script>
-    <script src="script.js?v=20260905-galaxy"></script>
+    <footer class="site-footer section-pad">
+      <a href="index.html">Galvanic Hong Kong</a>
+      <a class="more-link" href="index.html#contact">Start a project <span aria-hidden="true">↗</span></a>
+    </footer>
+    <script src="gallery-data.js?v=20261218"></script>
+    <script src="assets/optimized/images.js?v=20261218"></script>
+    <script src="script.js?v=20261218"></script>
   </body>
 </html>

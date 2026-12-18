@@ -1,315 +1,187 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Galvanic | Playable Events, Decoration & Interactive Experiences</title>
-    <meta
-      name="description"
-      content="Galvanic is a Hong Kong marketing agency creating interactive games, digital shows, mall decorations, pop-ups, roadshows and on-site event production."
-    />
-    <link rel="icon" href="assets/galvanic-logo.png" />
-    <link rel="preload" href="assets/galvanic-logo.png" as="image" />
-    <link rel="stylesheet" href="styles.css?v=20260905-nine-slots" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03070b">
+    <link rel="icon" href="assets/galvanic-logo.png">
+    <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=20261218">
+    <link rel="preload" href="assets/galvanic-logo.png" as="image">
+    <link rel="stylesheet" href="game.css?v=20261218">
+    <title>Galvanic | Interactive games, pop-ups &amp; live events in Hong Kong</title>
+    <meta name="description" content="Galvanic designs and produces interactive games, pop-ups, exhibitions and live events in Hong Kong. Explore our work or tell us about your next event.">
+    <link rel="canonical" href="https://www.galvanic.biz/">
+    <meta property="og:title" content="Galvanic | Interactive games &amp; live events in Hong Kong">
+    <meta property="og:image" content="https://www.galvanic.biz/assets/mira-christmas-showcase.jpg">
+    <meta property="og:description" content="See what we built for Adidas, Mira Place and TUMI. Play a round of our arcade game.">
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Galvanic home">
-        <img class="brand-logo" src="assets/galvanic-logo.png" alt="Galvanic" width="922" height="773" />
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#play">Play</a>
+  <body id="top">
+    <header class="site-header section-pad">
+      <a class="brand" href="#top" aria-label="Galvanic home"><img src="assets/galvanic-logo.png" width="922" height="773" alt="Galvanic"></a>
+      <nav class="site-nav" aria-label="Main">
         <a href="portfolio.html">Work</a>
+        <a href="#play">Play</a>
         <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
-    <main id="top">
+    <main>
       <div class="galaxy-scroll">
-      <section class="hero galaxy-hero" aria-labelledby="hero-title">
-        <canvas id="galaxyCanvas" class="galaxy-canvas" aria-hidden="true"></canvas>
-        <div class="galaxy-stage" aria-hidden="true">
-          <img class="galaxy-fallback" src="assets/galvanic-logo.png" alt="" width="922" height="773" />
-        </div>
-        <div class="hero-inner">
-          <div class="hero-heading">
-            <p class="eyebrow">Hong Kong marketing agency</p>
-            <h1 id="hero-title">GALVANIC</h1>
+        <section class="galaxy-hero section-pad" aria-labelledby="hero-title">
+          <canvas id="galaxyCanvas" class="galaxy-canvas" aria-hidden="true"></canvas>
+          <div class="galaxy-stage" aria-hidden="true">
+            <img class="galaxy-fallback" src="assets/galvanic-logo.png" alt="" width="922" height="773">
           </div>
-          <div class="hero-summary">
-            <p class="hero-copy">
-              We design playable booths, photogenic builds and live event systems
-              that turn mall traffic into attention.
-            </p>
-            <div class="hero-actions" aria-label="Hero actions">
-              <a class="primary-action" href="#play">
-                <span aria-hidden="true">&#9658;</span>
-                Play the site
-              </a>
-              <a class="secondary-action" href="portfolio.html">
-                <span aria-hidden="true">&#8594;</span>
-                Browse work
-              </a>
+          <div class="hero-inner">
+            <p class="eyebrow">Galvanic &nbsp; / &nbsp; Hong Kong</p>
+            <h1 id="hero-title">We build <br>experiences <br>people want <br>to be <em>part of.</em></h1>
+            <p class="hero-copy">Interactive games, pop-ups and live events.<br>Designed and built in Hong Kong.</p>
+            <div class="actions">
+              <a class="button" href="#work">Explore our work <span aria-hidden="true">↓</span></a>
+              <a class="button secondary" href="#play"><svg aria-hidden="true" width="13" height="14" viewBox="0 0 12 14"><path fill="currentColor" d="M1 1v12l10-6z"/></svg>Play a demo</a>
             </div>
           </div>
-        </div>
-        <div class="collision-strip" aria-label="Galvanic capabilities">
-          <span>Interactive games</span>
-          <span>Projection mapping</span>
-          <span>Pop-ups</span>
-          <span>Mall decor</span>
-          <span>Roadshows</span>
-          <span>Event operation</span>
-        </div>
-      </section>
+        </section>
       </div>
-
-      <section class="bridge section-pad" aria-labelledby="bridge-title">
-        <div class="section-kicker">The conflict becomes the concept</div>
-        <h2 id="bridge-title">Physical spectacle and playable technology are the same business when the product is attention.</h2>
-        <p>
-          Decoration gets people to look. Event production gets them to gather.
-          Interactive programming gives them a reason to stay, compete, share and come back.
-          Galvanic combines all three into one visitor journey.
-        </p>
+      <section class="featured section-pad" aria-labelledby="workTitle">
+        <div class="section-head" id="work">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="workTitle">Out in the city.</h2>
+          </div>
+          <a class="more-link" href="portfolio.html">Full portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-grid" id="featuredProjects"></div>
+        <details class="more-work">
+          <summary><span>Show more projects</span><span>Show fewer projects</span></summary>
+          <div class="project-grid" id="otherProjects"></div>
+        </details>
       </section>
 
       <section id="play" class="play-lab section-pad" aria-labelledby="play-title">
-        <div class="play-copy">
-          <div class="section-kicker">Playable portfolio</div>
-          <h2 id="play-title">Whack the crowd awake.</h2>
-          <p>
-            A tiny version of the mall game booth: fast rounds, bright hits,
-            and a leaderboard stored in this browser.
-          </p>
-          <div class="play-stats" aria-live="polite">
-            <span><strong id="moleScore">0</strong> Score</span>
-            <span><strong id="moleTimer">25</strong> Time</span>
-            <span><strong id="moleStreak">0</strong> Streak</span>
+        <div class="play-wrap">
+          <div class="play-copy">
+            <p class="eyebrow">Interactive demo</p>
+            <h2 id="play-title">Whack-a-mole</h2>
+            <p class="play-intro"><span>Try our arcade booth in your browser. </span>Tap the moles or press keys 1–9. You have 25 seconds.</p>
+            <ul class="play-guide" aria-label="Points per hit">
+              <li><b>G</b> +1</li>
+              <li><b class="is-bonus">5</b> +5</li>
+              <li><b class="is-decoy">!</b> −3</li>
+              <li>Empty −1</li>
+            </ul>
+            <form class="game-controls" id="moleForm">
+              <input id="playerName" maxlength="12" autocomplete="nickname" placeholder="Nickname" aria-label="Leaderboard nickname (optional)" />
+              <button class="button" id="startMoleGame" type="submit">Start round</button>
+            </form>
           </div>
-          <div class="game-controls">
-            <input id="playerName" maxlength="12" autocomplete="nickname" placeholder="Your name" aria-label="Leaderboard name" />
-            <button class="primary-action" id="startMoleGame" type="button">
-              <span aria-hidden="true">??/span>
-              Start round
-            </button>
+          <div class="mole-cabinet">
+            <div class="play-stats">
+              <span>Score <strong id="moleScore">0</strong></span>
+              <span>Time <strong><span id="moleTimer">25</span>s</strong></span>
+              <span>Streak <strong id="moleStreak">0</strong></span>
+            </div>
+            <div class="round-track" aria-hidden="true"><span id="roundProgress"></span></div>
+            <div class="mole-stage">
+              <div class="mole-board" id="moleBoard" role="group" aria-label="Whack-a-mole board, press keys 1 to 9" tabindex="-1"></div>
+              <div class="round-result" id="roundResult" hidden>
+                <p class="eyebrow" id="finalScore" tabindex="-1"></p>
+                <h3>Now see it in real life.</h3>
+                <a class="button" href="work/whack-a-mole.html">See the installation</a>
+                <a class="button secondary" href="#contact" data-brief="whack-a-mole">Create one for your brand</a>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="play-stage mole-cabinet">
-          <div class="cabinet-top">
-            <strong>WHACK-A-MOLE</strong>
-          </div>
-          <div class="mole-board" id="moleBoard" aria-label="Mini whack-a-mole game board"></div>
-          <div class="leaderboard-panel">
-            <div>
-              <span>Local leaderboard</span>
-              <button id="clearLeaderboard" type="button">Clear</button>
-            </div>
-            <ol id="leaderboardList"></ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="work" class="work section-pad" aria-labelledby="work-title">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Selected work</div>
-            <h2 id="work-title">Start with the world they need.</h2>
-          </div>
-          <a class="portfolio-link" href="portfolio.html">Open full portfolio</a>
-        </div>
-
-        <div class="category-strip" id="homeCategories" aria-label="Portfolio categories"></div>
-
-        <div class="case-grid" id="caseGrid">
-          <article class="case-card" data-type="interactive decor">
-            <img src="assets/whack-a-mole-arcade.jpg" alt="Whack-a-mole arcade game installation" />
-            <div>
-              <p>LOK FU Plaza & T.O.P.</p>
-              <h3>Whack-a-mole simulator game</h3>
-              <span>2D animation, touch sensors, leaderboards, remote updates, redemption booth.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="interactive">
-            <img src="assets/portfolio/surfing-simulator/05-image40.jpg" alt="Surfing simulator game screen" />
-            <div>
-              <p>Surfing Simulator</p>
-              <h3>Surfing simulator</h3>
-              <span>Game mechanism design, 3D environment, product visuals and online ranking.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event interactive">
-            <img src="assets/portfolio/adidas-sports-base/02-image48.jpg" alt="Adidas Sports Base court activation" />
-            <div>
-              <p>Hong Kong Observation Wheel</p>
-              <h3>Adidas Sports Base</h3>
-              <span>Production management for an outdoor sports activation environment.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="interactive event">
-            <img src="assets/basehall-visualizer-booth.jpg" alt="BaseHall live music visualizer interactive booth" />
-            <div>
-              <p>BASEHALL</p>
-              <h3>Body motion visualizer</h3>
-              <span>Interactive demo with Flipdot, music response, camera sensing and show control.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event decor">
-            <img src="assets/mira-christmas-showcase.jpg" alt="Mira Place Christmas installation with pink cafe decor" />
-            <div>
-              <p>Mira Place x Le Creuset x J Lou</p>
-              <h3>Christmas KOL event</h3>
-              <span>Proposal, artiste management, sponsor invitation, chef invitation and event management.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="decor event">
-            <img src="assets/soho-west-christmas.jpg" alt="SOHO WEST Christmas decoration sign" />
-            <div>
-              <p>SOHO WEST</p>
-              <h3>Christmas decoration</h3>
-              <span>Proposal write-up and production for a festive mall environment.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event">
-            <img src="assets/tumi-house.jpg" alt="TUMI House event at IFC" />
-            <div>
-              <p>TUMI House @ IFC</p>
-              <h3>Brand house experience</h3>
-              <span>Premium product display, spatial flow and on-site event support.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event decor">
-            <img src="assets/portfolio/cullinan-sky-mall/01-image118.jpg" alt="Cullinan Sky Mall event decor" />
-            <div>
-              <p>Cullinan Sky Mall, Kai Tak</p>
-              <h3>Mall production campaign</h3>
-              <span>Production, props sourcing, promoter recruitment, 2D design and management.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event">
-            <img src="assets/mira-marathon.jpg" alt="Mira Place marathon promotion event" />
-            <div>
-              <p>Standard Chartered Marathon</p>
-              <h3>Mira Place promotion</h3>
-              <span>Props, outfits, models, event management and photography.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="decor event">
-            <img src="assets/glycel-pop-up-render.jpg" alt="GLYCEL Tokyo pop-up design render" />
-            <div>
-              <p>GLYCEL Tokyo</p>
-              <h3>Pop-up design and build</h3>
-              <span>3D design and production management for a polished retail environment.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event decor">
-            <img src="assets/portfolio/how2work-complexcon/01-image103.jpg" alt="How2Work Complex Con Hong Kong display" />
-            <div>
-              <p>AsiaWorld-Expo / Hong Kong</p>
-              <h3>How2Work operations</h3>
-              <span>Activity operation, cashier duties and crowd control at AsiaWorld-Expo.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="interactive event">
-            <img src="assets/projection-mapping-stage.jpg" alt="Projection mapping stage show" />
-            <div>
-              <p>Digital interactive & shows</p>
-              <h3>Projection mapping</h3>
-              <span>3D design, animation, mapping and stage management for live visual impact.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="decor event">
-            <img src="assets/hugo-boss-hktdc.jpg" alt="HUGO BOSS exhibition booth at HKTDC" />
-            <div>
-              <p>HUGO BOSS @ HKTDC</p>
-              <h3>Exhibition production</h3>
-              <span>On-site brand environment and event execution for trade-show traffic.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="decor event">
-            <img src="assets/portfolio/chuangs-london-plaza/01-image170.jpg" alt="Chuang's London Plaza CNY decoration" />
-            <div>
-              <p>Chuang's London Plaza, Tsim Sha Tsui</p>
-              <h3>CNY decoration</h3>
-              <span>Props sourcing, 3D design, production management and animation editing.</span>
-            </div>
-          </article>
-          <article class="case-card" data-type="event decor">
-            <img src="assets/portfolio/inada-exhibition/01-image191.jpg" alt="INADA exhibition booth at HKTDC" />
-            <div>
-              <p>INADA @ HKTDC</p>
-              <h3>Exhibition production</h3>
-              <span>Design, production and exhibition booth build.</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="services" class="services section-pad" aria-labelledby="services-title">
-        <div class="section-kicker">What Galvanic can own</div>
-        <h2 id="services-title">One team for the booth, the screen, the crowd and the scoreboard.</h2>
-        <div class="service-map">
-          <div class="service-row">
-            <span>01</span>
-            <h3>Digital interactive</h3>
-            <p>Game programming, sensing, calibration, live data, leaderboards, remote updates and redemption logic.</p>
-          </div>
-          <div class="service-row">
-            <span>02</span>
-            <h3>Shows and media</h3>
-            <p>Projection mapping, 3D design, animation, stage visuals and interactive demos.</p>
-          </div>
-          <div class="service-row">
-            <span>03</span>
-            <h3>Events and operations</h3>
-            <p>Roadshows, crowd control, promoter recruitment, scripts, models, KOLs, guests and on-site management.</p>
-          </div>
-          <div class="service-row">
-            <span>04</span>
-            <h3>Decoration and production</h3>
-            <p>Mall installations, Christmas and CNY decor, props sourcing, 2D and 3D design, pop-up builds.</p>
+          <div class="play-footer">
+            <details class="leaderboard-panel">
+              <summary>Leaderboard on this device</summary>
+              <ol id="leaderboardList"></ol>
+              <button id="clearLeaderboard" type="button">Clear scores</button>
+            </details>
+            <a class="play-link" href="work/whack-a-mole.html">Explore the real installation <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
 
-      <section class="proof section-pad" aria-labelledby="proof-title">
+      <section class="services section-pad" id="services" aria-labelledby="services-title">
         <div>
-          <div class="section-kicker">Trusted across worlds</div>
-          <h2 id="proof-title">Luxury, malls, sports, F&B, character IP and tech activations can live on the same site.</h2>
+          <p class="eyebrow">Our services</p>
+          <h2 id="services-title">From first sketch<br>to opening day.</h2>
         </div>
-        <div class="logo-cloud" aria-label="Clients and project brands from the portfolio">
-          <span>Adidas</span>
-          <span>BASEHALL</span>
-          <span>Mira Place</span>
-          <span>TUMI</span>
-          <span>How2Work</span>
-          <span>GLYCEL</span>
-          <span>HUGO BOSS</span>
-          <span>INADA</span>
-          <span>SOHO WEST</span>
-          <span>Cullinan Sky Mall</span>
+        <div class="service-list">
+          <a href="portfolio.html?category=interactive"><h3>Interactive games &amp; shows</h3>
+            <p>We build games around touch, movement and live scores, and create animated projections for stages and screens.</p></a>
+          <a href="portfolio.html?category=popup"><h3>Pop-ups &amp; retail spaces</h3>
+            <p>We plan the customer journey, design the space in 3D and manage the build, from product displays to temporary stores.</p></a>
+          <a href="portfolio.html?category=decor"><h3>Installations &amp; fabrication</h3>
+            <p>We design and produce seasonal sets, custom props and photo spots for shopping centres and exhibitions.</p></a>
+          <a href="portfolio.html?category=events"><h3>Live events &amp; operations</h3>
+            <p>We book talent, write scripts and run the show, with on-site teams for ticketing, guest flow and redemptions.</p></a>
         </div>
       </section>
+      <section class="proof section-pad" aria-labelledby="client-title">
+        <h2 class="eyebrow" id="client-title">Brands in our portfolio</h2>
+        <div class="logo-wall">
+          <a href="work/adidas-sports-base.html"><img src="assets/clients/adidas.webp" alt="Adidas" loading="lazy" width="160" height="60"></a>
+          <a href="work/mira-lets-gala.html"><img src="assets/clients/mira-place.webp" alt="Mira Place" loading="lazy" width="160" height="60"></a>
+          <a href="work/tumi-house.html"><img src="assets/clients/tumi.webp" alt="TUMI" loading="lazy" width="160" height="60"></a>
+          <a href="work/hugo-boss-hktdc.html"><img src="assets/clients/boss.webp" alt="Hugo Boss" loading="lazy" width="160" height="60"></a>
+          <a href="work/basehall-visualizer.html"><img src="assets/clients/basehall.webp" alt="BaseHall" loading="lazy" width="160" height="60"></a>
+          <a href="work/inada-exhibition.html"><img src="assets/clients/inada.webp" alt="Inada" loading="lazy" width="160" height="60"></a>
+          <a href="work/how2work-monster-journey.html"><img src="assets/clients/how2work.webp" alt="How2Work" loading="lazy" width="160" height="60"></a>
+          <a href="work/glycel-tokyo.html"><img src="assets/clients/glycel.webp" alt="Glycel" loading="lazy" width="160" height="60"></a>
+        </div>
+        <a class="proof-feature" href="work/how2work-monster-journey.html">
+          <img src="assets/optimized/how2work-monster-journey-illustration.webp" srcset="assets/optimized/how2work-monster-journey-illustration-sm.webp 600w, assets/optimized/how2work-monster-journey-illustration.webp 1280w" sizes="(max-width: 760px) 92vw, 45vw" width="1280" height="851" loading="lazy" alt="The illustrated gallery at How2Work’s anniversary exhibition">
+          <div>
+            <p class="eyebrow">How2Work &nbsp; / &nbsp; Asia Society</p>
+            <h3>500+ visitors a day</h3>
+            <p>We ran daily operations for The Monster Journey, from entry tickets to checkout. On special event days, the exhibition welcomed at least 1,500 visitors.</p>
+            <span class="more-link">Read the case study <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </section>
 
-      <section id="contact" class="contact section-pad" aria-labelledby="contact-title">
-        <div class="contact-image">
-          <img src="assets/mira-team-decoration.jpg" alt="Galvanic mall decoration project team photo" />
-        </div>
+      <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy">
-          <div class="section-kicker">Stay in touch</div>
-          <h2 id="contact-title">Bring the idea. Galvanic can make it physical, playable, or both.</h2>
-          <p>Ronald Yue, Managing Director</p>
-          <a href="tel:+85269070387" class="contact-link">+852 6907 0387</a>
-          <address>
-            9/F, Amtel Building, 148 Des Voeux Road Central, Central, Hong Kong
-          </address>
+          <p class="eyebrow">Contact us</p>
+          <h2 id="contact-title">Let’s create<br>something.</h2>
+          <p>Ronald Yue <span>Managing Director</span></p>
+          <a href="mailto:ryue@galvanic.biz" id="contactEmail">ryue@galvanic.biz</a>
+          <a href="tel:+85269070387">+852 6907 0387</a>
+          <a class="more-link" id="whatsapp" href="https://wa.me/85269070387" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
+        <form class="brief" id="brief" hidden>
+          <h3>Tell us about your project</h3>
+          <label>Your name<input name="client" autocomplete="name" required maxlength="80"></label>
+          <label>Event date <small>Optional</small><input name="date" placeholder="Date or month" maxlength="50"></label>
+          <label>Venue <small>Optional</small><input name="venue" placeholder="Location or area" maxlength="100"></label>
+          <label>Budget <small>Optional</small><input name="budget" placeholder="HK$" maxlength="50"></label>
+          <label class="full">What would you like to create?<textarea name="idea" rows="3" placeholder="Tell us about your audience and your idea." required maxlength="900"></textarea></label>
+          <div class="full actions">
+            <button class="button" type="submit" value="email">Email brief <span aria-hidden="true">↗</span></button>
+            <button class="button secondary" type="submit" value="whatsapp">WhatsApp brief <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="full note">Review and send your message in your email app or WhatsApp.</p>
+          <details class="full draft">
+            <summary>Preview or copy your brief</summary>
+            <textarea readonly rows="5" aria-label="Your project brief"></textarea>
+            <button type="button" id="copyBrief">Copy brief</button>
+            <span role="status"></span>
+          </details>
+        </form>
       </section>
     </main>
-
-    <script src="gallery-data.js?v=20260628-orientation"></script>
-    <script src="galaxy.js?v=20260905-flow-galaxy"></script>
-    <script src="script.js?v=20260905-nine-slots"></script>
+    <footer class="site-footer section-pad">
+      <address>9/F, Amtel Building, 148 Des Voeux Road Central, Central, Hong Kong</address>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="galaxy.js?v=20261218"></script>
+    <script src="gallery-data.js?v=20261218"></script>
+    <script src="assets/optimized/images.js?v=20261218"></script>
+    <script src="script.js?v=20261218"></script>
+    <script src="game.js?v=20261218"></script>
   </body>
 </html>

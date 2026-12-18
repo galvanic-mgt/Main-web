@@ -1,28 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Galvanic Project</title>
-    <meta name="description" content="Detailed Galvanic project photos and case study." />
-    <link rel="icon" href="assets/galvanic-logo.png" />
-    <link rel="stylesheet" href="styles.css?v=20260905-galaxy" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project | Galvanic</title>
+    <meta name="robots" content="noindex">
+    <script src="gallery-data.js?v=20261218"></script>
+    <script>
+      // Preserve links shared before the project pages had their own URLs.
+      const id = new URLSearchParams(location.search).get("project");
+      const project = window.portfolioProjects.find(p => p.slug === id);
+      location.replace(project ? "work/" + project.slug + ".html" + location.hash : "portfolio.html");
+    </script>
   </head>
-  <body class="project-page">
-    <header class="site-header solid-header">
-      <a class="brand" href="index.html" aria-label="Galvanic home">
-        <img class="brand-logo" src="assets/galvanic-logo.png" alt="Galvanic" width="922" height="773" />
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="portfolio.html">All work</a>
-        <a href="index.html#play">Play</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main id="projectDetail"></main>
-
-    <script src="gallery-data.js?v=20260628-orientation"></script>
-    <script src="script.js?v=20260905-galaxy"></script>
-  </body>
+  <body><a href="portfolio.html">Explore all Galvanic projects</a></body>
 </html>

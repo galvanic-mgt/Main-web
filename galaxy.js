@@ -13,6 +13,8 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: -1000, y: -1000, active: false };
   const colors = ["209,242,255", "112,201,233", "255,255,255", "58,182,199", "255,203,154"];
+  const fills = colors.map(color => `rgb(${color})`);
+  const trails = colors.map(color => `rgba(${color},0.24)`);
   const TAU = Math.PI * 2;
   const flowSlope = 0.22;
   let width = 0;
@@ -23,6 +25,8 @@
   let cloud;
   let raf = 0;
   let lastFrame = 0;
+  let nextFrame = 0;
+  let compact = false;
   let elapsed = 0;
   let visible = true;
   let loaded = false;
@@ -54,6 +58,14 @@
     targetProgress = motion.matches ? 0 : clamp((window.scrollY - scrollStart) / scrollDistance);
   }
 
+  function wakeOnScroll() {
+    updateScroll();
+    if (!raf && loaded && visible && !document.hidden && !motion.matches && targetProgress < 1) {
+      lastFrame = nextFrame = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
   // Pre-render soft star glows so the animation needs no per-star blur filters.
   const sprites = colors.map((color) => {
     const sprite = document.createElement("canvas");
@@ -80,6 +92,9 @@
   }
 
   function buildGalaxy() {
+    // The logo mask and flow lanes are independent of viewport dimensions.
+    const count = compact ? 3300 : 6500;
+    if (particles.length === count && cloud) return;
     const rand = random(20260905);
     const mask = document.createElement("canvas");
     mask.width = 420;
@@ -112,7 +127,6 @@
     }
 
     particles = [];
-    const count = width < 680 ? 3300 : 6500;
     for (let attempt = 0; particles.length < count && attempt < count * 80; attempt++) {
       const x = rand() * mask.width;
       const y = rand() * mask.height;
@@ -161,6 +175,7 @@
     const bounds = stage.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
+    compact = width < 680 || (width <= 980 && height <= 500);
     measureScroll();
     const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
     canvas.width = Math.round(width * ratio);
@@ -185,13 +200,6 @@
     ctx.fillStyle = "#03070b";
     ctx.fillRect(0, 0, width, height);
 
-    const aura = ctx.createRadialGradient(layout.x, layout.y, 0, layout.x, layout.y, layout.w * 0.8);
-    aura.addColorStop(0, "#0a1a24");
-    aura.addColorStop(0.48, "#060e15");
-    aura.addColorStop(1, "#03070b");
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, width, height);
-
     const still = motion.matches;
     const travel = still ? 0 : smooth(0, 0.94, scrollProgress);
     const depart = smooth(0.64, 1, scrollProgress);
@@ -201,6 +209,15 @@
     if (heroContent && heroContent.inert !== (copyOpacity < 0.05)) {
       heroContent.inert = copyOpacity < 0.05;
     }
+    if (scrollProgress === 1) return;
+
+    const aura = ctx.createRadialGradient(layout.x, layout.y, 0, layout.x, layout.y, layout.w * 0.8);
+    aura.addColorStop(0, "#0a1a24");
+    aura.addColorStop(0.48, "#060e15");
+    aura.addColorStop(1, "#03070b");
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, width, height);
+
     const targetX = pointer.active && !still ? (pointer.x / width - 0.5) * 12 : 0;
     const targetY = pointer.active && !still ? (pointer.y / height - 0.5) * 10 : 0;
     parallaxX += (targetX - parallaxX) * 0.04;
@@ -266,7 +283,7 @@
       const depthSize = starScale * Math.min(3.5, perspective * (1 + travel * 1.2));
       if (!still && p.size > 17) {
         const trail = Math.min(18, p.speed * 0.3 * depthSize);
-        ctx.strokeStyle = `rgba(${colors[p.color]},0.24)`;
+        ctx.strokeStyle = trails[p.color];
         ctx.lineWidth = Math.max(0.6, depthSize * 0.65);
         ctx.beginPath();
         ctx.moveTo(x - (cos + flowSlope * sin) * trail, y - (sin - flowSlope * cos) * trail);
@@ -277,7 +294,7 @@
         // Solid pinpoints keep the symbol crisp at phone sizes, without
         // spending a texture draw on each of the thousands of tiny stars.
         const size = Math.max(0.7, (0.65 + p.size * 0.09) * depthSize);
-        ctx.fillStyle = `rgb(${colors[p.color]})`;
+        ctx.fillStyle = fills[p.color];
         if (size > 1.4) {
           ctx.beginPath();
           ctx.arc(x, y, size / 2, 0, TAU);
@@ -303,15 +320,20 @@
   function frame(now) {
     raf = 0;
     if (!visible || document.hidden || motion.matches) return;
-    const delta = now - lastFrame;
-    if (delta >= (width < 680 ? 1000 / 30 : 1000 / 45)) {
+    if (now + 0.5 >= nextFrame) {
+      const delta = Math.max(0, now - lastFrame);
       updateScroll();
+      // Keep the cadence aligned with display refresh, even on 120 Hz phones.
+      const interacting = scrollProgress !== targetProgress || burst > 0.01;
+      const interval = 1000 / (interacting ? 60 : compact ? 30 : 45);
+      nextFrame = now - nextFrame >= interval ? now + interval : nextFrame + interval;
       elapsed += Math.min(delta / 1000, 0.05);
       scrollProgress += (targetProgress - scrollProgress) * (1 - Math.exp(-delta / 95));
       if (Math.abs(targetProgress - scrollProgress) < 0.0001) scrollProgress = targetProgress;
       burst *= Math.exp(-Math.min(delta / 1000, 0.05) * 2.8);
       lastFrame = now;
       draw();
+      if (scrollProgress === 1 && targetProgress === 1) return;
     }
     raf = requestAnimationFrame(frame);
   }
@@ -328,7 +350,7 @@
       draw();
     } else if (visible && !document.hidden) {
       scrollProgress = targetProgress;
-      lastFrame = performance.now();
+      lastFrame = nextFrame = performance.now();
       raf = requestAnimationFrame(frame);
     }
   }
@@ -357,8 +379,13 @@
   }, { threshold: 0 });
   visibilityObserver.observe(hero);
   document.addEventListener("visibilitychange", syncAnimation);
-  window.addEventListener("scroll", updateScroll, { passive: true });
-  window.addEventListener("resize", () => { if (loaded) measureScroll(); });
+  window.addEventListener("scroll", wakeOnScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    if (loaded) {
+      measureScroll();
+      wakeOnScroll();
+    }
+  });
   motion.addEventListener("change", syncAnimation);
   hero.addEventListener("pointermove", (event) => {
     if (motion.matches || event.pointerType === "touch") return;
@@ -368,7 +395,8 @@
     pointer.active = true;
   }, { passive: true });
   hero.addEventListener("pointerleave", () => { pointer.active = false; });
-  hero.addEventListener("pointerdown", (event) => {
+  // Native clicks exclude touch gestures that turn into scrolling.
+  hero.addEventListener("click", (event) => {
     if (!motion.matches && !event.target.closest("a, button")) burst = 1;
   }, { passive: true });
   logo.src = "assets/galvanic-logo.png";

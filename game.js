@@ -3,6 +3,8 @@
   if (!board) return;
 
   const game = document.getElementById("play");
+  const cabinet = board.closest(".mole-cabinet");
+  const header = document.querySelector(".site-header");
   const scoreEl = document.getElementById("moleScore");
   const timerEl = document.getElementById("moleTimer");
   const streakEl = document.getElementById("moleStreak");
@@ -23,6 +25,8 @@
   let playing = false;
   let popTimer;
   let roundTimer;
+  let deadline;
+  let pausedAt = null;
 
   function loadScores() {
     try {
@@ -78,7 +82,14 @@
     slot.setAttribute("aria-label", "Slot " + slot.dataset.key);
     slot.setAttribute("aria-keyshortcuts", slot.dataset.key);
     slot.innerHTML = '<span class="mole">G</span>';
-    slot.addEventListener("click", () => hit(slot));
+    // A mole can disappear between finger-down and the browser's click.
+    slot.addEventListener("pointerdown", event => {
+      if (event.button === 0) hit(slot);
+    });
+    slot.addEventListener("click", event => {
+      // Keep keyboard, assistive technology and older browsers working.
+      if (event.detail === 0 || !window.PointerEvent) hit(slot);
+    });
     board.append(slot);
     return slot;
   });
@@ -120,7 +131,7 @@
   }
 
   function hit(slot) {
-    if (!playing) return;
+    if (!playing || pausedAt !== null || performance.now() >= deadline) return;
     const type = active.get(slot)?.type;
     if (type) lower(slot);
     let points;
@@ -140,11 +151,15 @@
     setTimeout(() => burst.remove(), 450);
   }
 
+  function stopTimers() {
+    clearTimeout(popTimer);
+    clearTimeout(roundTimer);
+    for (const slot of active.keys()) lower(slot);
+  }
+
   function finish() {
     playing = false;
-    clearTimeout(popTimer);
-    clearInterval(roundTimer);
-    for (const slot of active.keys()) lower(slot);
+    stopTimers();
     const hasFocus = board.contains(document.activeElement);
     board.inert = true;
     nickname.disabled = start.disabled = false;
@@ -159,19 +174,52 @@
     if (hasFocus) finalScore.focus({ preventScroll: true });
   }
 
+  function tick() {
+    const remaining = deadline - performance.now();
+    timeLeft = Math.max(0, Math.ceil(remaining / 1000));
+    updateStats();
+    if (!timeLeft) return finish();
+    roundTimer = setTimeout(tick, remaining - (timeLeft - 1) * 1000);
+  }
+
   function begin() {
     playing = true;
+    deadline = performance.now() + roundSeconds * 1000;
     start.textContent = "Round live";
     board.inert = false;
     board.focus({ preventScroll: true });
     spawn();
-    const deadline = performance.now() + roundSeconds * 1000;
-    roundTimer = setInterval(() => {
-      timeLeft = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
-      updateStats();
-      if (!timeLeft) finish();
-    }, 200);
+    tick();
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!playing) return;
+    if (document.hidden && pausedAt === null) {
+      pausedAt = performance.now();
+      stopTimers();
+    } else if (!document.hidden && pausedAt !== null) {
+      deadline += performance.now() - pausedAt;
+      pausedAt = null;
+      tick();
+      if (playing) spawn();
+    }
+  });
+
+  function positionBoard() {
+    const bounds = cabinet.getBoundingClientRect();
+    if (bounds.top < (header?.offsetHeight || 0) || bounds.bottom > window.innerHeight) {
+      cabinet.scrollIntoView({ behavior: "instant", block: "center" });
+    }
+  }
+
+  // Rotation can move the active board below the fold as the page reflows.
+  let viewportWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth !== viewportWidth && start.disabled && board.contains(document.activeElement)) {
+      requestAnimationFrame(positionBoard);
+    }
+    viewportWidth = window.innerWidth;
+  });
 
   document.getElementById("moleForm").addEventListener("submit", event => {
     event.preventDefault();
@@ -185,12 +233,7 @@
     timeLeft = roundSeconds;
     updateStats();
     // Position the entire board before the first timed target, even after typing.
-    const cabinet = board.closest(".mole-cabinet");
-    const bounds = cabinet.getBoundingClientRect();
-    const header = document.querySelector(".site-header");
-    if (bounds.top < (header?.offsetHeight || 0) || bounds.bottom > window.innerHeight) {
-      cabinet.scrollIntoView({ behavior: "instant", block: "center" });
-    }
+    positionBoard();
     const visible = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < 0.98) return;
       visible.disconnect();

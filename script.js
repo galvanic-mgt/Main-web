@@ -55,7 +55,9 @@
       }
       document.getElementById("categoryDescription").textContent = category.description;
       document.getElementById("projectCount").textContent = selected.length + (selected.length === 1 ? " project" : " projects");
-      index.replaceChildren(...selected.map(card));
+      for (const tile of index.children) {
+        tile.hidden = category.slug !== "all" && tile.dataset.category !== category.slug;
+      }
     }
     for (const category of categories) {
       const button = document.createElement("button");

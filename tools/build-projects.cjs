@@ -6,6 +6,7 @@ global.window = {};
 require("../gallery-data.js");
 require("../assets/optimized/images.js");
 const { portfolioProjects, portfolioCategories, optimizedImages } = window;
+const services = require("./services.json");
 const site = "https://www.galvanic.biz/";
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
@@ -21,6 +22,8 @@ function photo(project, index) {
 
 function page(p) {
   const category = portfolioCategories.find(c => c.slug === p.category);
+  const service = (p.category === "interactive" || p.category === "exhibition") ?
+    services.games : p.category === "decor" ? services.decor : services.events;
   const title = escape(p.title);
   const desc = escape(p.description);
   const slug = p.slug;
@@ -85,7 +88,10 @@ function page(p) {
         ${p.images.slice(1).map((_, i) => photo(p, i + 1)).join("\n        ")}
       </section>
       <section class="project-cta">
-        <h2>Have an idea?</h2>
+        <div>
+          <h2>Have an idea?</h2>
+          <a class="more-link" href="../services/${service.slug}.html">${escape(service.en.label)} <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="actions">
           <a class="button" href="${brief}">Start a project <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="../portfolio.html">All work</a>
@@ -114,3 +120,7 @@ for (const project of portfolioProjects) {
   }
   fs.writeFileSync("work/" + project.slug + ".html", page(project));
 }
+
+const context = { fs, projects: portfolioProjects, categories: portfolioCategories, images: optimizedImages, site, services };
+const servicePaths = require("./service-pages.cjs")(context);
+require("./indexing.cjs")({ ...context, servicePaths });

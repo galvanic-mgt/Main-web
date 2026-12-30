@@ -13,6 +13,17 @@ const slugs = new Set(projects.map(p => p.slug));
 const read = file => fs.readFileSync(file,"utf8");
 const files = ["index.html", "project.html", "portfolio.html"];
 
+const services = Object.values(require("./services.json"));
+for (const {slug} of services) {
+  for (const suffix of ["", "-zh"]) {
+    const file = "services/" + slug + suffix + ".html";
+    files.push(file);
+    const html = read(file);
+    for (const target of [slug, slug + "-zh"]) {
+      assert(html.includes('rel="alternate"') && html.includes('href="https://www.galvanic.biz/services/' + target + '.html"'), file);
+    }
+  }
+}
 assert.equal(slugs.size, projects.length, "Duplicate project slug");
 for (const p of projects) {
   const file = "work/" + p.slug + ".html";
@@ -34,7 +45,17 @@ for (const p of projects) {
     for (const variant of [image.large, image.small]) assert(html.includes(variant), variant);
   });
 }
+const site = "https://www.galvanic.biz/";
+const indexed = files.filter(f => f !== "project.html");
+const expected = indexed.map(f => site + (f === "index.html" ? "" : f));
+const urlsInSitemap = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+assert.deepEqual(urlsInSitemap.sort(), expected.sort(), "Sitemap mismatch");
+assert(read("robots.txt").includes("Sitemap: " + site + "sitemap.xml"));
+for (const slug of slugs) assert(read("portfolio.html").includes('href="work/' + slug + '.html"'), slug);
 for (const file of files) {
+  if (file !== "project.html") {
+    assert(read(file).includes('rel="canonical" href="' + site + (file === "index.html" ? "" : file) + '"'), file);
+  }
   const html = read(file);
   const analytics = html.match(/<script [^>]*src="(?:\.\.\/)?analytics\.js(?:\?[^"]*)?"/g) || [];
   assert.equal(analytics.length, file === "project.html" ? 0 : 1, file + " analytics tag");

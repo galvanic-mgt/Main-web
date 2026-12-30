@@ -26,3 +26,9 @@ The bundled DM Sans font is licensed under the SIL Open Font License in `assets/
 The homepage, portfolio and generated work pages load `analytics.js`. On galvanic.biz, the Google Analytics 4 tag only loads after the visitor allows analytics cookies. The visitor can change that choice in Cookie settings at the bottom of any of these pages. The redirect and standalone client previews have no tag.
 
 The Google-only tag sends the standard page view. Keep optional enhanced measurement off in the Galvanic Website stream to avoid collecting form and outbound link activity. Keep URL queries and fragments out of analytics. Use the Galvanic website property in Google Analytics for reporting.
+
+## Organic search
+
+Edit the English and Traditional Chinese service copy in `tools/services.json`. Run `node tools/build-projects.cjs` to update the case studies, paired service pages, static portfolio links and XML sitemap together. Keep the project markers in `portfolio.html`. Run `node tools/check-site.cjs` before publishing and include the generated files. The sitemap excludes URL filters, the old redirect and standalone previews.
+
+Keep the Search Console verification meta tag on the homepage. The preferred URL is https://www.galvanic.biz/ and the sitemap is https://www.galvanic.biz/sitemap.xml.

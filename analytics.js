@@ -66,7 +66,8 @@
     return el;
   }
 
-  const settings = make("button", "Cookie settings");
+  const zh = document.documentElement.lang?.startsWith("zh");
+  const settings = make("button", zh ? "Cookie 設定" : "Cookie settings");
   settings.className = "analytics-settings";
   const footer = document.querySelector(".site-footer");
   (footer || document.querySelector("main")).append(settings);
@@ -74,16 +75,16 @@
   const panel = make("aside");
   panel.className = "analytics-notice";
   panel.id = "analytics-notice";
-  panel.setAttribute("aria-label", "Analytics cookies");
+  panel.setAttribute("aria-label", zh ? "網站分析 Cookie" : "Analytics cookies");
   settings.setAttribute("aria-controls", panel.id);
-  const copy = make("p", "With your permission, Google Analytics uses cookies to report visits, traffic sources, device types and approximate locations. ");
-  const link = make("a", "How Google uses data");
+  const copy = make("p", zh ? "經您同意後，Google Analytics 會使用 Cookie，統計到訪次數、流量來源、裝置類型及大概位置。" : "With your permission, Google Analytics uses cookies to report visits, traffic sources, device types and approximate locations. ");
+  const link = make("a", zh ? "了解 Google 如何使用資料" : "How Google uses data");
   link.href = "https://policies.google.com/technologies/partner-sites";
   link.rel = "noopener noreferrer";
   link.target = "_blank";
   copy.append(link);
-  const decline = make("button", "Decline");
-  const allow = make("button", "Allow");
+  const decline = make("button", zh ? "拒絕" : "Decline");
+  const allow = make("button", zh ? "允許" : "Allow");
   const actions = make("div");
   actions.append(decline, allow);
   panel.append(copy, actions);

@@ -1,0 +1,58 @@
+/* Service pages share the main site's typography, colours and spacing. */
+.service-page .site-header {
+  background: rgb(245 246 244 / 97%);
+  border-bottom: 1px solid #0a182517;
+  color: var(--ink);
+}
+.service-page .brand img { width: clamp(42px, 5vw, 60px); }
+.service-page .contact-link { background: var(--ink); }
+.service-page .contact-link:hover { color: var(--ink); background: var(--aqua); }
+.service-page .site-nav a:not(.contact-link):hover { color: #00646b; }
+.service-lead {
+  padding-block: calc(var(--header-height) + clamp(44px, 6vw, 92px)) clamp(50px, 6vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 5vw;
+}
+.service-lead h1 { font-size: clamp(2.7rem, 4.65vw, 5.4rem); text-wrap: balance; line-height: 1.05; }
+.service-copy { color: #c2cdd3; max-width: 53ch; line-height: 1.62; font-size: clamp(1.03rem, 1.25vw, 1.22rem); margin: 22px 0 28px; }
+.lead-image { display: block; }
+.lead-image img { border-radius: 14px; width: 100%; height: auto; }
+.lead-image span { display: block; text-align: right; margin-top: 12px; font-size: .93rem; color: var(--muted); }
+.lead-image:hover span, .service-related a:hover { color: var(--aqua); }
+.service-page h2 { font-size: clamp(2.15rem, 3.5vw, 4rem); }
+.service-work, .service-plan, .service-enquiry { padding-block: clamp(54px, 6vw, 100px); }
+.service-work { background: var(--paper); color: var(--ink); }
+.service-work :is(.eyebrow, .tile-title span), .service-work a:hover h3 { color: #00646b; }
+.service-work .project-grid, .plan-grid { margin-top: clamp(28px, 3.5vw, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.service-work .project-tile p { color: #394c56; font-size: 1rem; line-height: 1.58; }
+.service-work .project-tile h3, .service-plan h3 { font-size: clamp(1.35rem, 1.85vw, 2rem); line-height: 1.15; }
+.plan-grid { display: grid; gap: 3vw; margin-bottom: clamp(40px, 4.5vw, 78px); }
+.plan-grid article { border-top: 1px solid var(--aqua); padding-top: 24px; }
+.service-plan p:not(.eyebrow), .service-enquiry p { margin-top: 14px; color: #c2cdd3; max-width: 72ch; line-height: 1.65; }
+.service-plan details { border-top: 1px solid var(--line); padding-block: 22px; }
+.service-plan details:last-child { border-bottom: 1px solid var(--line); }
+.service-plan summary { cursor: pointer; font-weight: 550; font-size: clamp(1.1rem, 1.55vw, 1.5rem); }
+.service-plan summary::marker { color: var(--aqua); }
+.service-enquiry, .service-related { display: flex; gap: 28px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.service-enquiry { background: #0c2027; }
+.service-related { padding-block: 32px; }
+.service-related a { padding-block: 6px; }
+.service-related span { color: var(--aqua); }
+.service-page:lang(zh) { font-family: "DM Sans", "PingFang HK", "Microsoft JhengHei", sans-serif; }
+.service-page:lang(zh) :is(h1,h2,h3) { letter-spacing: .01em; line-height: 1.28; }
+.service-page:lang(zh) :is(.service-copy, .service-work p, .service-plan p) { line-height: 1.85; }
+@media (max-width: 860px) {
+  .service-lead { grid-template-columns: 1fr; gap: 36px; }
+  .service-copy { max-width: 65ch; }
+}
+@media (max-width: 760px) {
+  .service-lead h1 { font-size: clamp(2.2rem, 8.8vw, 3.6rem); }
+  .service-work .project-grid, .plan-grid { grid-template-columns: 1fr; gap: 32px; }
+  .service-related { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .service-page .brand img { width: 44px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .service-page .brand img { width: 38px; }
+}

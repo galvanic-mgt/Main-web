@@ -48,7 +48,8 @@ function page(p) {
     <meta name="theme-color" content="#03070b">
     <link rel="icon" href="../assets/galvanic-logo.png">
     <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.css?v=20261218">
+    <link rel="stylesheet" href="../styles.css?v=20261230">
+    <script defer src="../analytics.js?v=20261230"></script>
     <title>${title} | Galvanic</title>
     <meta name="description" content="${desc}">
     <link rel="canonical" href="${site}work/${slug}.html">

@@ -36,6 +36,8 @@ for (const p of projects) {
 }
 for (const file of files) {
   const html = read(file);
+  const analytics = html.match(/<script [^>]*src="(?:\.\.\/)?analytics\.js(?:\?[^"]*)?"/g) || [];
+  assert.equal(analytics.length, file === "project.html" ? 0 : 1, file + " analytics tag");
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, file);
   const links = [...html.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map(match => match[1]);

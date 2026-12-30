@@ -20,3 +20,9 @@ The featured projects and expandable selection are in `script.js`. The eight bra
 The project form prepares a draft for the visitor’s own mail app or WhatsApp. Visitors can also copy it. Contact addresses are the links in `index.html`. There is no form database. Game scores stay in the visitor’s browser.
 
 The bundled DM Sans font is licensed under the SIL Open Font License in `assets/fonts/LICENSE`.
+
+## Website analytics
+
+The homepage, portfolio and generated work pages load `analytics.js`. On galvanic.biz, the Google Analytics 4 tag only loads after the visitor allows analytics cookies. The visitor can change that choice in Cookie settings at the bottom of any of these pages. The redirect and standalone client previews have no tag.
+
+The Google-only tag sends the standard page view. Keep optional enhanced measurement off in the Galvanic Website stream to avoid collecting form and outbound link activity. Keep URL queries and fragments out of analytics. Use the Galvanic website property in Google Analytics for reporting.
